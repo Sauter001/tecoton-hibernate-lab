@@ -1,4 +1,4 @@
-package com.sauter001.hibernatepracticelab.entity;
+package com.sauter001.hibernatepracticelab.domain.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
