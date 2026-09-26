@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+
+    <!-- hibernate-labs-v3 2.10: 카테고리 끝의 AST는 대문자라 logging.level.* 바인딩에서 빠질 수 있다. 여기서 직접 선언한다 -->
+    <logger name="org.hibernate.orm.results.graph.AST" level="TRACE"/>
+</configuration>
