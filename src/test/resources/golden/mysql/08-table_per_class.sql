@@ -1,0 +1,2 @@
+-- SELECT c FROM SlotClaim c WHERE c.member.id = :id
+select sc1_0.id,sc1_0.clazz_,sc1_0.date,sc1_0.member_id,sc1_0.store_id,sc1_0.theme_id,sc1_0.time_id,sc1_0.created_at from (select date, id, member_id, store_id, theme_id, time_id, null as created_at, 1 as clazz_ from slot_reservation union all select date, id, member_id, store_id, theme_id, time_id, created_at, 2 as clazz_ from slot_waiting) sc1_0 where sc1_0.member_id=?

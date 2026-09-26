@@ -44,3 +44,16 @@ tasks.named('test') {
     useJUnitPlatform()
 }
 
+// hibernate-build-v1 5장: 하이버네이트가 만든 SQL을 골든 파일로 녹화한다.
+// 평소 test 실행에서는 녹화 테스트가 꺼져 있고, 이 태스크로만 돈다.
+tasks.register('recordGolden', Test) {
+    description = 'Hibernate가 만든 SQL을 src/test/resources/golden 아래에 기록한다'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    filter { includeTestsMatching '*GoldenRecorder*' }
+    systemProperty 'golden.record', 'true'
+    systemProperty 'golden.dir', file('src/test/resources/golden').absolutePath
+    outputs.upToDateWhen { false }
+}
